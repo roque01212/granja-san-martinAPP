@@ -1,0 +1,3 @@
+import { StyleSheet,View } from 'react-native';import { AppText } from './AppText';import { colors,radius,spacing } from '@/theme/tokens';
+export function Chip({label,tone='neutral'}:{label:string;tone?:'neutral'|'success'|'warning'|'danger'|'info'}){const map={neutral:[colors.control,colors.inkSecondary],success:[colors.successSoft,colors.success],warning:[colors.warningSoft,colors.warning],danger:[colors.dangerSoft,colors.danger],info:[colors.infoSoft,colors.info]} as const;return <View style={[styles.chip,{backgroundColor:map[tone][0]}]}><AppText variant="caption" color={map[tone][1]}>{label}</AppText></View>}
+const styles=StyleSheet.create({chip:{alignSelf:'flex-start',paddingVertical:5,paddingHorizontal:10,borderRadius:radius.pill}});

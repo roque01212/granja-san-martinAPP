@@ -1,0 +1,1 @@
+import { Redirect,Stack } from 'expo-router';import { useAuth } from '@/providers/AuthProvider';export default function AppLayout(){const{profile,loading}=useAuth();if(!loading&&!profile)return <Redirect href="/(auth)/login"/>;return <Stack screenOptions={{headerShown:false}}/>}

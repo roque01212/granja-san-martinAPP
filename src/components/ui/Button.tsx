@@ -1,0 +1,7 @@
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
+import { colors, radius, spacing } from '@/theme/tokens';
+import { AppText } from './AppText';
+type Props={label:string;onPress:()=>void;icon?:keyof typeof MaterialCommunityIcons.glyphMap;variant?:'primary'|'secondary'|'ghost'|'danger';disabled?:boolean;loading?:boolean;full?:boolean};
+export function Button({label,onPress,icon,variant='primary',disabled,loading,full=true}:Props){const fg=variant==='primary'?colors.graphite:variant==='danger'?colors.danger:colors.yolkDeep;return <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled||loading} onPress={onPress} style={({pressed})=>[styles.base,styles[variant],full&&styles.full,(pressed||disabled)&&styles.dim]}>{loading?<ActivityIndicator color={fg}/>:<View style={styles.content}>{icon&&<MaterialCommunityIcons name={icon} size={20} color={fg}/>}<AppText variant="label" color={fg}>{label}</AppText></View>}</Pressable>}
+const styles=StyleSheet.create({base:{minHeight:52,paddingHorizontal:spacing.lg,borderRadius:radius.md,alignItems:'center',justifyContent:'center'},full:{width:'100%'},content:{flexDirection:'row',alignItems:'center',gap:spacing.xs},primary:{backgroundColor:colors.yolk},secondary:{backgroundColor:colors.yolkSoft,borderWidth:1,borderColor:colors.border},ghost:{backgroundColor:colors.transparent},danger:{backgroundColor:colors.dangerSoft},dim:{opacity:.58}});
